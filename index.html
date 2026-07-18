@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Repair Kings — Tradelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0A0A0A; --gold:#C9A227; --red:#C8102E; --green:#1B7A3E; --bone:#FAF7F0;
+    --ink:#141414; --grey:#7a756b; --line:#e7e1d4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{background:var(--bone);color:var(--ink);font-family:'Barlow Condensed',system-ui,sans-serif;
+    font-size:16px;line-height:1.35;padding-bottom:40px;}
+  .wrap{max-width:640px;margin:0 auto;}
+
+  /* Header */
+  header{background:var(--black);color:var(--bone);padding:22px 18px 18px;text-align:center;
+    position:relative;overflow:hidden;}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--red),var(--gold));}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+  .brand{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;line-height:1;
+    letter-spacing:.5px;}
+  .crown{color:var(--gold);font-size:22px;display:block;margin-bottom:2px;}
+  .tag{font-size:13px;color:#c9c4ba;margin-top:6px;letter-spacing:1px;}
+  .updated{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);
+    margin-top:8px;letter-spacing:1px;}
+
+  /* Sticky controls */
+  .controls{position:sticky;top:0;z-index:20;background:var(--bone);
+    padding:12px 14px 8px;border-bottom:1px solid var(--line);box-shadow:0 4px 10px rgba(0,0,0,.04);}
+  .search{width:100%;padding:12px 14px;border:1.5px solid var(--black);border-radius:12px;
+    font-family:'Barlow Condensed',sans-serif;font-size:17px;background:#fff;color:var(--ink);
+    outline:none;}
+  .search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.2);}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;padding:7px 14px;border:1.4px solid var(--black);border-radius:999px;
+    background:#fff;font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--ink);cursor:pointer;transition:.15s;white-space:nowrap;}
+  .chip.on{background:var(--black);color:var(--gold);border-color:var(--black);}
+  .count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--grey);
+    padding:8px 16px 2px;letter-spacing:1px;}
+
+  /* Section label */
+  .sec{padding:16px 16px 4px;}
+  .sec h2{font-family:'Playfair Display',serif;font-weight:900;font-size:18px;color:var(--black);
+    display:inline-block;border-bottom:2px solid var(--gold);padding-bottom:3px;}
+  .sec p{font-size:13px;color:var(--grey);font-style:italic;margin-top:5px;}
+
+  /* Cards */
+  .list{padding:6px 14px;}
+  .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+    border-radius:12px;padding:13px 14px;margin-bottom:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);}
+  .card.oos{border-left-color:var(--red);opacity:.72;}
+  .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .name{font-weight:700;font-size:18px;color:var(--black);letter-spacing:.3px;line-height:1.15;}
+  .idbadge{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;
+    background:var(--black);color:var(--gold);padding:4px 9px;border-radius:6px;letter-spacing:1px;}
+  .limit{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;color:var(--green);
+    margin:6px 0 2px;}
+  .meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;margin-top:8px;
+    border-top:1px dashed var(--line);padding-top:9px;}
+  .m{display:flex;flex-direction:column;}
+  .m .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;
+    color:var(--grey);text-transform:uppercase;}
+  .m .v{font-weight:600;font-size:15px;color:var(--ink);}
+  .note{margin-top:9px;font-size:13px;color:#5c4a1f;background:rgba(201,162,39,.12);
+    border-radius:8px;padding:7px 10px;line-height:1.3;}
+  .empty{text-align:center;color:var(--grey);padding:40px 20px;font-size:16px;}
+
+  /* Terms */
+  .terms{margin:20px 14px 0;background:var(--black);color:var(--bone);border-radius:14px;
+    padding:18px 18px 20px;}
+  .terms h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:16px;
+    margin-bottom:10px;letter-spacing:.5px;}
+  .terms li{list-style:none;font-size:13.5px;line-height:1.45;margin-bottom:9px;
+    padding-left:16px;position:relative;color:#e4dfd3;}
+  .terms li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:9px;top:3px;}
+  .terms b{color:#fff;}
+  .foot{text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--grey);
+    letter-spacing:1px;margin:18px 14px 0;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="crown">♔</span>
+    <div class="eyebrow">Authorized User Tradelines</div>
+    <div class="brand">CREDIT REPAIR KINGS</div>
+    <div class="tag">Available Tradelines Inventory</div>
+    <div class="updated" id="upd"></div>
+  </header>
+
+  <div class="controls">
+    <input class="search" id="search" type="search" placeholder="Search card, bank, or ID…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="count" id="count"></div>
+
+  <div id="app"></div>
+
+  <div class="terms">
+    <h3>Notes &amp; Terms</h3>
+    <ul>
+      <li>Cards carry typical light usage of 0–4% of limit at all times — all paid in full each month.</li>
+      <li>Tradelines typically post to credit report sites (Credit Karma, etc.) 2–5 business days after the report date.</li>
+      <li>Clients stay on a minimum of 6 months.</li>
+      <li><b>Barclay &amp; Chase:</b> must be added using an address already on the client's credit report — only way to report.</li>
+      <li><b>Wells Fargo:</b> must be paired with or after a 7617-address card.</li>
+      <li><b>Address-add allowed:</b> Barclay, Citi, Elan, Chase. All others show a new Florida address on the report.</li>
+      <li><b>Key:</b> Add Before = day of month client must be added by to post this month. Report Date = typical posting date. Age = years since the card opened.</li>
+    </ul>
+  </div>
+  <div class="foot">Credit Repair Kings · @iamrollierez · Confidential — partner use only</div>
+</div>
+
+<script>
+const SECTIONS = [
+  {key:"main", label:"Main", sub:null, cls:"", rows:[
+    ["Citibank Visa Costco #3","IV1","$24,900","21.9","5th","9th","Sep 2004","Must be Costco member (join online); limited discount"],
+    ["Chase HV #2","HV2","$38,000","9.5","30th","8th","Jan 2017",""],
+    ["Citibank MC #1","IM1","$21,000","12.4","9th","12th","Mar 2014",""],
+    ["Citibank MC #2","IM2","$16,460","11.7","30th","5th","Nov 2014",""],
+    ["PNC Visa #2","JPV2","$18,700","12.1","4th","9th","Jun 2014",""],
+    ["Citibank MC #7","IM7","$16,000","14.1","11th","17th","Jul 2012",""],
+    ["Barclay MC #2","RM2","$20,000","9.8","8th","12th","Sep 2016",""],
+    ["USBank Visa #2","PUV2","$21,000","14.0","25th","31st","Jul 2012",""],
+    ["Elan Visa","EV1","$30,000","10.4","23rd","26th","Mar 2016",""],
+    ["Chase Visa #2","HV4","$15,500","12.6","13th","17th","Dec 2013",""],
+    ["Wells Fargo #1","WF1","$38,000","4.5","4th","8th","Jan 2022",""],
+    ["Citibank MC #5","IM5","$15,330","10.3","19th","24th","Mar 2016",""],
+    ["Citibank MC #3","IM3","$13,500","11.9","14th","19th","Sep 2014",""],
+    ["Barclay MC #4","JRM4","$11,000","12.2","9th","13th","May 2014",""],
+    ["CapOne #5","CV5","$30,000","5.3","6th","10th","Apr 2021",""],
+    ["AmEx #2","AE2","$25,000","10.0","6th","11th","—","AmEx reports AUs as \"new\" accounts — you stay on 1 year"],
+    ["Chase Visa #1","HV1","$26,400","7.5","10th","14th","Jan 2019",""],
+    ["Citibank MC #5","JCM5","$11,500","11.8","20th","24th","Oct 2014",""],
+    ["PNC Visa #1","PV1","$17,500","9.4","9th","13th","Mar 2017",""],
+    ["Citibank MC #8","NIM8","$10,500","11.0","3rd","8th","Aug 2015",""],
+    ["Barclay #5","RM5","$5,019","9.4","2nd","6th","Mar 2017",""],
+    ["Capital One Visa #1","CV1","$6,000","12.7","10th","14th","Nov 2013",""],
+    ["Capital One Visa #3","CV3","$5,500","11.6","4th","8th","Dec 2014",""],
+    ["Capital One Visa #4","CV4","$5,500","11.6","4th","8th","Dec 2014",""],
+    ["Barclay MC #3","RM3","$6,019","9.9","13th","16th","Aug 2016",""],
+    ["Citibank MC #4","IM4","$19,000","9.0","30th","4th","Jul 2017",""],
+    ["USBank Visa #1","UV1","$19,000","9.4","2nd","7th","Mar 2017",""],
+    ["Barclay #8","RM8","$20,000","8.7","23rd","27th","Nov 2017",""],
+    ["Barclay #7","RM7","$20,000","8.6","23rd","27th","Dec 2017",""],
+    ["Barclay Visa #1","RV1","$12,000","8.3","18th","23rd","Mar 2018",""],
+    ["Barclay #6","NRM6","$7,000","8.6","30th","5th","Dec 2017",""],
+    ["Barclay #10","RM10","$16,000","6.5","16th","19th","Jan 2020",""],
+    ["Barclay #9","NRM9","$7,500","7.9","1st","6th","Sep 2018",""],
+    ["PNC Visa #2","JPV3","$14,200","6.6","1st","4th","Dec 2019",""],
+    ["Barclay #11","RM11","$7,500","6.4","1st","4th","Feb 2020",""],
+    ["Chase #3","HV3","$19,200","4.9","19th","23rd","Aug 2021",""],
+    ["Citi MC #8","AIM8","$4,500","5.3","22nd","26th","Mar 2021",""],
+    ["Discover","D1","$9,000","3.5","7th","11th","Jan 2023",""],
+    ["Jordan Discover","AD3","$2,000","4.3","15th","19th","Apr 2022",""],
+    ["PNC #3","PV3","$10,000","4.5","20th","24th","Jan 2022",""],
+    ["PenFed Visa #1","PF1","$21,500","17.0","28th","2nd","Aug 2009",""],
+    ["PenFed Visa #2","PF2","$21,800","15.6","28th","2nd","Dec 2010",""],
+    ["Target MC #1","TM1","$15,000","12.8","11th","15th","Oct 2013",""],
+    ["AmericanExpress #1","AE1","$6,300","—","9th","12th","—","AmEx reports AUs as \"new\" accounts — you stay on 1 year"],
+  ]},
+  {key:"younger", label:"Younger", sub:"Good for clients who mainly need help with their credit/debt ratio", cls:"", rows:[
+    ["Bank of America #5","BV5","$24,000","0.9","17th","21st","Sep 2025",""],
+    ["PNC #4","PV4","$17,500","2.0","24th","29th","Jul 2024",""],
+    ["PNC #5","PV5","$5,000","1.6","19th","23rd","Dec 2024",""],
+    ["Discover #3","D3","$10,000","2.1","22nd","26th","Jun 2024",""],
+    ["Discover #3","D2","$9,000","2.6","5th","10th","Dec 2023",""],
+    ["USBank Visa #3","UV3","$23,000","1.0","23rd","27th","Jul 2025",""],
+    ["USBank Visa #4","UV4","$23,000","0.9","3rd","7th","Sep 2025",""],
+    ["Wells Fargo #2","WF2","$16,000","1.4","19th","23rd","Mar 2025",""],
+    ["USBank Visa #5","UV5","$10,000","1.7","5th","10th","Mar 2024",""],
+  ]},
+  {key:"usaa", label:"USAA", sub:"Very limited use — clients stay on 12 months", cls:"", rows:[
+    ["USAA #1","US1","$25,000","19.7","2nd","7th","Nov 2006",""],
+    ["USAA #2","US2","$15,000","11.6","16th","21st","Dec 2014",""],
+    ["USAA #3","US3","$10,000","10.1","11th","16th","Jul 2016",""],
+  ]},
+  {key:"oos", label:"Out of Service", sub:null, cls:"oos", rows:[
+    ["USBank MC","USM1","$11,000","14.1","25th","28th","Jun 2012",""],
+    ["Chase Visa #5","JHV5","$9,000","19.8","12th","17th","Oct 2006","Must be paired with another 2100 card (same address)"],
+    ["Barclay MC #1","RM1","$14,000","13.4","6th","9th","Mar 2013",""],
+  ]},
+];
+
+const FILTERS = [
+  {id:"all", label:"All"},
+  {id:"main", label:"Main"},
+  {id:"younger", label:"Younger"},
+  {id:"usaa", label:"USAA"},
+  {id:"oos", label:"Out of Service"},
+];
+
+let active = "all";
+let query = "";
+
+document.getElementById("upd").textContent =
+  "Updated " + new Date().toLocaleDateString('en-US',{month:'numeric',day:'numeric',year:'2-digit'});
+
+const chipsEl = document.getElementById("chips");
+FILTERS.forEach(f=>{
+  const b=document.createElement("button");
+  b.className="chip"+(f.id==="all"?" on":"");
+  b.textContent=f.label; b.dataset.id=f.id;
+  b.onclick=()=>{active=f.id;[...chipsEl.children].forEach(c=>c.classList.toggle("on",c.dataset.id===f.id));render();};
+  chipsEl.appendChild(b);
+});
+
+const searchEl=document.getElementById("search");
+searchEl.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render();});
+
+function cardHTML(r,cls){
+  const [name,id,limit,age,addBefore,report,opened,note]=r;
+  return `<div class="card ${cls}">
+    <div class="ctop"><div class="name">${name}</div><div class="idbadge">${id}</div></div>
+    <div class="limit">${limit}</div>
+    <div class="meta">
+      <div class="m"><span class="k">Age (yrs)</span><span class="v">${age}</span></div>
+      <div class="m"><span class="k">Add Before</span><span class="v">${addBefore}</span></div>
+      <div class="m"><span class="k">Report</span><span class="v">${report}</span></div>
+      <div class="m"><span class="k">Opened</span><span class="v">${opened}</span></div>
+    </div>
+    ${note?`<div class="note">${note}</div>`:""}
+  </div>`;
+}
+
+function render(){
+  const app=document.getElementById("app");
+  let html="",total=0;
+  SECTIONS.forEach(sec=>{
+    if(active!=="all" && active!==sec.key) return;
+    const rows=sec.rows.filter(r=>{
+      if(!query) return true;
+      return (r[0]+" "+r[1]).toLowerCase().includes(query);
+    });
+    if(!rows.length) return;
+    total+=rows.length;
+    html+=`<div class="sec"><h2>${sec.label==="Main"?"Available Tradelines":sec.label}</h2>${sec.sub?`<p>${sec.sub}</p>`:""}</div>`;
+    html+=`<div class="list">`+rows.map(r=>cardHTML(r,sec.cls)).join("")+`</div>`;
+  });
+  if(!total) html=`<div class="empty">No tradelines match "<b>${query}</b>".</div>`;
+  app.innerHTML=html;
+  document.getElementById("count").textContent=total+" tradeline"+(total===1?"":"s")+" shown";
+}
+render();
+</script>
+</body>
+</html>
