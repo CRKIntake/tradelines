@@ -122,115 +122,94 @@
 </div>
 
 <script>
-const SECTIONS = [
-  {key:"main", label:"Main", sub:null, cls:"", rows:[
-    ["Citibank Visa Costco #3","IV1","$24,900","21.9","5th","9th","Sep 2004","Must be Costco member (join online); limited discount"],
-    ["Chase HV #2","HV2","$38,000","9.5","30th","8th","Jan 2017",""],
-    ["Citibank MC #1","IM1","$21,000","12.4","9th","12th","Mar 2014",""],
-    ["Citibank MC #2","IM2","$16,460","11.7","30th","5th","Nov 2014",""],
-    ["PNC Visa #2","JPV2","$18,700","12.1","4th","9th","Jun 2014",""],
-    ["Citibank MC #7","IM7","$16,000","14.1","11th","17th","Jul 2012",""],
-    ["Barclay MC #2","RM2","$20,000","9.8","8th","12th","Sep 2016",""],
-    ["USBank Visa #2","PUV2","$21,000","14.0","25th","31st","Jul 2012",""],
-    ["Elan Visa","EV1","$30,000","10.4","23rd","26th","Mar 2016",""],
-    ["Chase Visa #2","HV4","$15,500","12.6","13th","17th","Dec 2013",""],
-    ["Wells Fargo #1","WF1","$38,000","4.5","4th","8th","Jan 2022",""],
-    ["Citibank MC #5","IM5","$15,330","10.3","19th","24th","Mar 2016",""],
-    ["Citibank MC #3","IM3","$13,500","11.9","14th","19th","Sep 2014",""],
-    ["Barclay MC #4","JRM4","$11,000","12.2","9th","13th","May 2014",""],
-    ["CapOne #5","CV5","$30,000","5.3","6th","10th","Apr 2021",""],
-    ["AmEx #2","AE2","$25,000","10.0","6th","11th","—","AmEx reports AUs as \"new\" accounts — you stay on 1 year"],
-    ["Chase Visa #1","HV1","$26,400","7.5","10th","14th","Jan 2019",""],
-    ["Citibank MC #5","JCM5","$11,500","11.8","20th","24th","Oct 2014",""],
-    ["PNC Visa #1","PV1","$17,500","9.4","9th","13th","Mar 2017",""],
-    ["Citibank MC #8","NIM8","$10,500","11.0","3rd","8th","Aug 2015",""],
-    ["Barclay #5","RM5","$5,019","9.4","2nd","6th","Mar 2017",""],
-    ["Capital One Visa #1","CV1","$6,000","12.7","10th","14th","Nov 2013",""],
-    ["Capital One Visa #3","CV3","$5,500","11.6","4th","8th","Dec 2014",""],
-    ["Capital One Visa #4","CV4","$5,500","11.6","4th","8th","Dec 2014",""],
-    ["Barclay MC #3","RM3","$6,019","9.9","13th","16th","Aug 2016",""],
-    ["Citibank MC #4","IM4","$19,000","9.0","30th","4th","Jul 2017",""],
-    ["USBank Visa #1","UV1","$19,000","9.4","2nd","7th","Mar 2017",""],
-    ["Barclay #8","RM8","$20,000","8.7","23rd","27th","Nov 2017",""],
-    ["Barclay #7","RM7","$20,000","8.6","23rd","27th","Dec 2017",""],
-    ["Barclay Visa #1","RV1","$12,000","8.3","18th","23rd","Mar 2018",""],
-    ["Barclay #6","NRM6","$7,000","8.6","30th","5th","Dec 2017",""],
-    ["Barclay #10","RM10","$16,000","6.5","16th","19th","Jan 2020",""],
-    ["Barclay #9","NRM9","$7,500","7.9","1st","6th","Sep 2018",""],
-    ["PNC Visa #2","JPV3","$14,200","6.6","1st","4th","Dec 2019",""],
-    ["Barclay #11","RM11","$7,500","6.4","1st","4th","Feb 2020",""],
-    ["Chase #3","HV3","$19,200","4.9","19th","23rd","Aug 2021",""],
-    ["Citi MC #8","AIM8","$4,500","5.3","22nd","26th","Mar 2021",""],
-    ["Discover","D1","$9,000","3.5","7th","11th","Jan 2023",""],
-    ["Jordan Discover","AD3","$2,000","4.3","15th","19th","Apr 2022",""],
-    ["PNC #3","PV3","$10,000","4.5","20th","24th","Jan 2022",""],
-    ["PenFed Visa #1","PF1","$21,500","17.0","28th","2nd","Aug 2009",""],
-    ["PenFed Visa #2","PF2","$21,800","15.6","28th","2nd","Dec 2010",""],
-    ["Target MC #1","TM1","$15,000","12.8","11th","15th","Oct 2013",""],
-    ["AmericanExpress #1","AE1","$6,300","—","9th","12th","—","AmEx reports AUs as \"new\" accounts — you stay on 1 year"],
-  ]},
-  {key:"younger", label:"Younger", sub:"Good for clients who mainly need help with their credit/debt ratio", cls:"", rows:[
-    ["Bank of America #5","BV5","$24,000","0.9","17th","21st","Sep 2025",""],
-    ["PNC #4","PV4","$17,500","2.0","24th","29th","Jul 2024",""],
-    ["PNC #5","PV5","$5,000","1.6","19th","23rd","Dec 2024",""],
-    ["Discover #3","D3","$10,000","2.1","22nd","26th","Jun 2024",""],
-    ["Discover #3","D2","$9,000","2.6","5th","10th","Dec 2023",""],
-    ["USBank Visa #3","UV3","$23,000","1.0","23rd","27th","Jul 2025",""],
-    ["USBank Visa #4","UV4","$23,000","0.9","3rd","7th","Sep 2025",""],
-    ["Wells Fargo #2","WF2","$16,000","1.4","19th","23rd","Mar 2025",""],
-    ["USBank Visa #5","UV5","$10,000","1.7","5th","10th","Mar 2024",""],
-  ]},
-  {key:"usaa", label:"USAA", sub:"Very limited use — clients stay on 12 months", cls:"", rows:[
-    ["USAA #1","US1","$25,000","19.7","2nd","7th","Nov 2006",""],
-    ["USAA #2","US2","$15,000","11.6","16th","21st","Dec 2014",""],
-    ["USAA #3","US3","$10,000","10.1","11th","16th","Jul 2016",""],
-  ]},
-  {key:"oos", label:"Out of Service", sub:null, cls:"oos", rows:[
-    ["USBank MC","USM1","$11,000","14.1","25th","28th","Jun 2012",""],
-    ["Chase Visa #5","JHV5","$9,000","19.8","12th","17th","Oct 2006","Must be paired with another 2100 card (same address)"],
-    ["Barclay MC #1","RM1","$14,000","13.4","6th","9th","Mar 2013",""],
-  ]},
-];
-
-const FILTERS = [
-  {id:"all", label:"All"},
-  {id:"main", label:"Main"},
-  {id:"younger", label:"Younger"},
-  {id:"usaa", label:"USAA"},
-  {id:"oos", label:"Out of Service"},
-];
-
+/* Inventory sync (Dec 21, 2026): loads the same live public feed that creditrepairkings.com/tradelines uses.
+   The feed mirrors Rollie's supplier sheet and contains no prices or supplier details.
+   If the feed can't be loaded, the built-in snapshot below (Dec 21, 2026) is shown. */
+const FEED_URL = "https://docs.google.com/spreadsheets/d/1qxqeMRY9adgxAMK53WIg4yRfIgat7TALWaKhYoH7Whc/gviz/tq?tqx=out:csv&gid=88940043";
+const FALLBACK_CSV = "\"Card\",\"Type\",\"CreditLine\",\"AgeYears\",\"AddBefore\",\"ReportDate\",\"DateOpened\",\"Notes\",\"Updated\"\n\"Discover #3\",\"Standard\",\"$10,000\",\"2.6\",\"27th\",\"2nd\",\"Jun 2024\",\"\",\"Dec 21, 2026\"\n\"CapOne #6\",\"Standard\",\"$20,000\",\"1.1\",\"28th\",\"2nd\",\"Nov 2025\",\"\",\"Dec 21, 2026\"\n\"PenFed Visa #2\",\"Standard\",\"$21,800\",\"16.1\",\"28th\",\"2nd\",\"Dec 2010\",\"\",\"Dec 21, 2026\"\n\"PNC Visa #3\",\"Standard\",\"$14,200\",\"7.0\",\"30th\",\"4th\",\"Dec 2019\",\"\",\"Dec 21, 2026\"\n\"Barclay #11\",\"Standard\",\"$10,000\",\"6.9\",\"30th\",\"4th\",\"Feb 2020\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #4\",\"Standard\",\"$19,000\",\"9.4\",\"30th\",\"4th\",\"Jul 2017\",\"\",\"Dec 21, 2026\"\n\"USBank Visa #1\",\"Standard\",\"$19,000\",\"9.8\",\"30th\",\"4th\",\"Mar 2017\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #2\",\"Standard\",\"$16,460\",\"12.1\",\"1st\",\"5th\",\"Nov 2014\",\"\",\"Dec 21, 2026\"\n\"Barclay #6\",\"Standard\",\"$11,000\",\"9.0\",\"1st\",\"5th\",\"Dec 2017\",\"\",\"Dec 21, 2026\"\n\"USBank Visa #4\",\"Standard\",\"$23,000\",\"1.3\",\"2nd\",\"5th\",\"Sep 2025\",\"\",\"Dec 21, 2026\"\n\"Barclay #9\",\"Standard\",\"$7,500\",\"8.3\",\"2nd\",\"6th\",\"Sep 2018\",\"\",\"Dec 21, 2026\"\n\"USBank Visa #2\",\"Standard\",\"$21,000\",\"14.5\",\"2nd\",\"6th\",\"Jul 2012\",\"\",\"Dec 21, 2026\"\n\"Barclay #5\",\"Standard\",\"$6,019\",\"9.8\",\"2nd\",\"6th\",\"Mar 2017\",\"\",\"Dec 21, 2026\"\n\"Wells Fargo #1\",\"Standard\",\"$38,000\",\"4.9\",\"2nd\",\"6th\",\"Jan 2022\",\"Paired with other card\",\"Dec 21, 2026\"\n\"Chase HV #2\",\"Standard\",\"$38,000\",\"9.9\",\"2nd\",\"7th\",\"Jan 2017\",\"\",\"Dec 21, 2026\"\n\"Capital One Visa #3\",\"Standard\",\"$5,500\",\"12.1\",\"3rd\",\"7th\",\"Dec 2014\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #8\",\"Standard\",\"$10,500\",\"11.4\",\"3rd\",\"8th\",\"Aug 2015\",\"\",\"Dec 21, 2026\"\n\"Capital One Visa #4\",\"Standard\",\"$7,500\",\"12.1\",\"3rd\",\"8th\",\"Dec 2014\",\"\",\"Dec 21, 2026\"\n\"Synchrony #1\",\"Standard\",\"$14,500\",\"11.3\",\"4th\",\"8th\",\"Sep 2015\",\"\",\"Dec 21, 2026\"\n\"PNC Visa #2\",\"Standard\",\"$24,000\",\"12.6\",\"4th\",\"8th\",\"Jun 2014\",\"\",\"Dec 21, 2026\"\n\"CapOne #5\",\"Standard\",\"$30,000\",\"5.7\",\"4th\",\"9th\",\"Apr 2021\",\"\",\"Dec 21, 2026\"\n\"Barclay #M1\",\"Standard\",\"$6,019\",\"13.8\",\"4th\",\"9th\",\"Mar 2013\",\"\",\"Dec 21, 2026\"\n\"Target MC #1\",\"Standard\",\"$15,000\",\"13.2\",\"5th\",\"9th\",\"Oct 2013\",\"\",\"Dec 21, 2026\"\n\"Bank of America #1\",\"Standard\",\"$20,000\",\"2.3\",\"5th\",\"10th\",\"Sep 2024\",\"\",\"Dec 21, 2026\"\n\"Citibank Visa Costco #3\",\"Standard\",\"$24,900\",\"22.3\",\"5th\",\"10th\",\"Sep 2004\",\"Must be Costco member (join online, can be worth it for this card)\",\"Dec 21, 2026\"\n\"USBank Visa #5\",\"Standard\",\"$10,000\",\"2.8\",\"6th\",\"10th\",\"Mar 2024\",\"\",\"Dec 21, 2026\"\n\"Discover #1\",\"Standard\",\"$9,000\",\"4.0\",\"7th\",\"11th\",\"Jan 2023\",\"\",\"Dec 21, 2026\"\n\"AmEx #2\",\"Standard\",\"$25,000\",\"-\",\"7th\",\"11th\",\"-\",\"Even though this account is 10+ yrs old, AmEx always reports AUs as \"\"new\"\" accounts - but we will leave you on this card for 1 year!\",\"Dec 21, 2026\"\n\"PenFed Visa #1\",\"Standard\",\"$21,500\",\"17.4\",\"7th\",\"12th\",\"Aug 2009\",\"\",\"Dec 21, 2026\"\n\"Barclay MC #2\",\"Standard\",\"$20,000\",\"10.3\",\"7th\",\"12th\",\"Sep 2016\",\"\",\"Dec 21, 2026\"\n\"Barclay MC #4\",\"Standard\",\"$10,000\",\"3.7\",\"8th\",\"12th\",\"Apr 2023\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #1\",\"Standard\",\"$21,000\",\"12.8\",\"8th\",\"13th\",\"Mar 2014\",\"\",\"Dec 21, 2026\"\n\"PNC Visa #1\",\"Standard\",\"$17,500\",\"9.8\",\"8th\",\"13th\",\"Mar 2017\",\"\",\"Dec 21, 2026\"\n\"Barclay MC #4\",\"Standard\",\"$21,000\",\"12.7\",\"8th\",\"13th\",\"May 2014\",\"\",\"Dec 21, 2026\"\n\"Barclay #13\",\"Standard\",\"$7,000\",\"3.7\",\"9th\",\"13th\",\"Apr 2023\",\"\",\"Dec 21, 2026\"\n\"Chase Visa #1\",\"Standard\",\"$26,400\",\"8.0\",\"9th\",\"13th\",\"Jan 2019\",\"\",\"Dec 21, 2026\"\n\"AmericanExpress #1\",\"Standard\",\"$6,300\",\"-\",\"11th\",\"16th\",\"-\",\"Even though this account is 10+ yrs old, AmEx always reports AUs as \"\"new\"\" accounts - but we will leave you on this card for 1 year!\",\"Dec 21, 2026\"\n\"Elan Visa #2\",\"Standard\",\"$28,200\",\"3.8\",\"11th\",\"16th\",\"Mar 2023\",\"This is good for someone who primarily needs help with their credit/debt ratio\",\"Dec 21, 2026\"\n\"Capital One Visa #1\",\"Standard\",\"$6,500\",\"13.1\",\"12th\",\"17th\",\"Nov 2013\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #7\",\"Standard\",\"$16,000\",\"14.5\",\"12th\",\"17th\",\"Jul 2012\",\"\",\"Dec 21, 2026\"\n\"Chase Visa #4\",\"Standard\",\"$16,500\",\"13.1\",\"12th\",\"17th\",\"Dec 2013\",\"\",\"Dec 21, 2026\"\n\"Chase Visa #5\",\"Standard\",\"$10,500\",\"20.2\",\"12th\",\"17th\",\"Oct 2006\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #3\",\"Standard\",\"$13,500\",\"12.3\",\"12th\",\"17th\",\"Sep 2014\",\"\",\"Dec 21, 2026\"\n\"Barclay MC #3\",\"Standard\",\"$7,019\",\"10.4\",\"12th\",\"17th\",\"Aug 2016\",\"\",\"Dec 21, 2026\"\n\"Bank of America #2\",\"Standard\",\"$12,500\",\"1.1\",\"12th\",\"17th\",\"Nov 2025\",\"\",\"Dec 21, 2026\"\n\"Discover #2\",\"Standard\",\"$9,000\",\"3.1\",\"14th\",\"18th\",\"Dec 2023\",\"\",\"Dec 21, 2026\"\n\"Jordan Discover\",\"Standard\",\"$2,000\",\"4.7\",\"15th\",\"19th\",\"Apr 2022\",\"\",\"Dec 21, 2026\"\n\"Barclay #10\",\"Standard\",\"$16,000\",\"6.9\",\"16th\",\"20th\",\"Jan 2020\",\"\",\"Dec 21, 2026\"\n\"Chase #6\",\"Standard\",\"$16,500\",\"10.7\",\"16th\",\"21st\",\"Apr 2016\",\"\",\"Dec 21, 2026\"\n\"Barclay Visa #1\",\"Standard\",\"$18,000\",\"8.8\",\"18th\",\"22nd\",\"Mar 2018\",\"\",\"Dec 21, 2026\"\n\"Barclay #12\",\"Standard\",\"$8,000\",\"3.8\",\"19th\",\"22nd\",\"Mar 2023\",\"\",\"Dec 21, 2026\"\n\"PNC #5\",\"Standard\",\"$9,500\",\"2.1\",\"19th\",\"23rd\",\"Dec 2024\",\"\",\"Dec 21, 2026\"\n\"J Citibank MC #5\",\"Standard\",\"$11,500\",\"12.2\",\"19th\",\"24th\",\"Oct 2014\",\"\",\"Dec 21, 2026\"\n\"Citi MC #8\",\"Standard\",\"$6,000\",\"5.8\",\"21st\",\"25th\",\"Mar 2021\",\"\",\"Dec 21, 2026\"\n\"Citibank MC #5\",\"Standard\",\"$15,330\",\"10.7\",\"21st\",\"26th\",\"Mar 2016\",\"\",\"Dec 21, 2026\"\n\"Chase #3\",\"Standard\",\"$19,200\",\"5.4\",\"21st\",\"26th\",\"Aug 2021\",\"\",\"Dec 21, 2026\"\n\"PNC #3\",\"Standard\",\"$10,000\",\"5.0\",\"23rd\",\"27th\",\"Jan 2022\",\"\",\"Dec 21, 2026\"\n\"Barclay #8\",\"Standard\",\"$20,000\",\"9.1\",\"23rd\",\"27th\",\"Nov 2017\",\"\",\"Dec 21, 2026\"\n\"Barclay #7\",\"Standard\",\"$20,000\",\"9.0\",\"23rd\",\"27th\",\"Dec 2017\",\"\",\"Dec 21, 2026\"\n\"USBank Visa #3\",\"Standard\",\"$23,000\",\"1.5\",\"23rd\",\"27th\",\"Jul 2025\",\"\",\"Dec 21, 2026\"\n\"Elan Visa\",\"Standard\",\"$30,000\",\"10.8\",\"23rd\",\"27th\",\"Mar 2016\",\"\",\"Dec 21, 2026\"\n\"Wells Fargo #2\",\"Standard\",\"$16,000\",\"1.8\",\"24th\",\"29th\",\"Mar 2025\",\"Paired with other card\",\"Dec 21, 2026\"\n\"PNC #4\",\"Standard\",\"$17,500\",\"2.5\",\"24th\",\"29th\",\"Jul 2024\",\"\",\"Dec 21, 2026\"\n\"USAA #1\",\"USAA\",\"$25,000\",\"20.2\",\"2nd\",\"7th\",\"Nov 2006\",\"\",\"Dec 21, 2026\"\n\"USAA #2\",\"USAA\",\"$15,000\",\"12.1\",\"16th\",\"21st\",\"Dec 2014\",\"\",\"Dec 21, 2026\"\n\"USAA #3\",\"USAA\",\"$10,000\",\"10.5\",\"11th\",\"16th\",\"Jul 2016\",\"\",\"Dec 21, 2026\"";
+const ID_MAP = {"Discover #3|$10,000|Jun 2024":"D3","CapOne #6|$20,000|Nov 2025":"CV6","PenFed Visa #2|$21,800|Dec 2010":"PF2","PNC Visa #3|$14,200|Dec 2019":"JPV3","Barclay #11|$10,000|Feb 2020":"RM11","Citibank MC #4|$19,000|Jul 2017":"IM4","USBank Visa #1|$19,000|Mar 2017":"UV1","Citibank MC #2|$16,460|Nov 2014":"IM2","Barclay #6|$11,000|Dec 2017":"NRM6","USBank Visa #4|$23,000|Sep 2025":"UV4","Barclay #9|$7,500|Sep 2018":"NRM9","USBank Visa #2|$21,000|Jul 2012":"PUV2","Barclay #5|$6,019|Mar 2017":"RM5","Wells Fargo #1|$38,000|Jan 2022":"WF1","Chase HV #2|$38,000|Jan 2017":"HV2","Capital One Visa #3|$5,500|Dec 2014":"CV3","Citibank MC #8|$10,500|Aug 2015":"NIM8","Capital One Visa #4|$7,500|Dec 2014":"CV4","Synchrony #1|$14,500|Sep 2015":"LS1","PNC Visa #2|$24,000|Jun 2014":"JPV2","CapOne #5|$30,000|Apr 2021":"CV5","Barclay #M1|$6,019|Mar 2013":"RM1","Target MC #1|$15,000|Oct 2013":"TM1","Bank of America #1|$20,000|Sep 2024":"JBV1","Citibank Visa Costco #3|$24,900|Sep 2004":"IV1","USBank Visa #5|$10,000|Mar 2024":"UV5","Discover #1|$9,000|Jan 2023":"D1","AmEx #2|$25,000|-":"AE2","PenFed Visa #1|$21,500|Aug 2009":"PF1","Barclay MC #2|$20,000|Sep 2016":"RM2","Barclay MC #4|$10,000|Apr 2023":"JRM12","Citibank MC #1|$21,000|Mar 2014":"IM1","PNC Visa #1|$17,500|Mar 2017":"PV1","Barclay MC #4|$21,000|May 2014":"JRM4","Barclay #13|$7,000|Apr 2023":"RM13","Chase Visa #1|$26,400|Jan 2019":"HV1","AmericanExpress #1|$6,300|-":"AE1","Elan Visa #2|$28,200|Mar 2023":"JEV2","Capital One Visa #1|$6,500|Nov 2013":"CV1","Citibank MC #7|$16,000|Jul 2012":"IM7","Chase Visa #4|$16,500|Dec 2013":"HV4","Chase Visa #5|$10,500|Oct 2006":"JHV5","Citibank MC #3|$13,500|Sep 2014":"IM3","Barclay MC #3|$7,019|Aug 2016":"RM3","Bank of America #2|$12,500|Nov 2025":"NBV2","Discover #2|$9,000|Dec 2023":"D2","Jordan Discover|$2,000|Apr 2022":"AD3","Barclay #10|$16,000|Jan 2020":"RM10","Chase #6|$16,500|Apr 2016":"HV6","Barclay Visa #1|$18,000|Mar 2018":"RV1","Barclay #12|$8,000|Mar 2023":"RM12","PNC #5|$9,500|Dec 2024":"PV5","J Citibank MC #5|$11,500|Oct 2014":"JCM5","Citi MC #8|$6,000|Mar 2021":"AIM8","Citibank MC #5|$15,330|Mar 2016":"IM5","Chase #3|$19,200|Aug 2021":"HV3","PNC #3|$10,000|Jan 2022":"PV3","Barclay #8|$20,000|Nov 2017":"RM8","Barclay #7|$20,000|Dec 2017":"RM7","USBank Visa #3|$23,000|Jul 2025":"UV3","Elan Visa|$30,000|Mar 2016":"EV1","Wells Fargo #2|$16,000|Mar 2025":"WF2","PNC #4|$17,500|Jul 2024":"PV4","USAA #1|$25,000|Nov 2006":"US1","USAA #2|$15,000|Dec 2014":"US2","USAA #3|$10,000|Jul 2016":"US3"};
+// Same note cleanup the main CRK tradelines page uses.
+const BANNED = /simple|nathan|bender|tradelines\.xyz|xyz|retail|20% off|discount|price|\$\s?\d{2,3}\b(?!,)|321-?442|7617|2100|@/i;
+function cleanNote(n){
+  n=(n||"").replace(/\s+/g," ").trim();
+  if(!n) return "";
+  if(/florida/i.test(n)) return "";
+  if(/address/i.test(n) && /report|your own|on file|we use/i.test(n)) return "";
+  if(/AmEx always reports/i.test(n) || /reports AUs as/i.test(n)) return "AmEx reports authorized users as new accounts, even though this account is 10+ years old. You stay on this card for 1 year.";
+  if(/Costco/i.test(n)) return "Costco membership required (you can join online).";
+  if(/debt ratio/i.test(n)) return "Good fit if you mainly need help with your credit-to-debt ratio.";
+  if(/^paired with other card/i.test(n)) return "Paired with another card.";
+  return BANNED.test(n) ? "" : n;
+}
+function parseCsv(text){
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=""; }
+    else if(c==='\n' || c==='\r'){ if(c==='\r' && text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=""; }
+    else f+=c;
+  }
+  if(f!=="" || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function toInventory(csv){
+  const raw=parseCsv(csv); const std=[], usaa=[]; let updated="";
+  for(const r of raw.slice(1)){
+    const [card,type,line,age,addBefore,report,opened,note,upd]=r.map(x=>(x||"").replace(/\s+/g," ").trim());
+    if(!card || !/^\$[\d,]+$/.test(line||"")) continue;
+    if(BANNED.test(card)) continue;
+    if(upd && !updated) updated=upd;
+    const id=ID_MAP[card+"|"+line+"|"+opened] || "";
+    const row=[card,id,line,/^[\d.]+$/.test(age)?age:"\u2014",addBefore||"\u2014",report||"\u2014",opened||"\u2014",cleanNote(note)];
+    (type==="USAA"?usaa:std).push(row);
+  }
+  return {std, usaa, updated};
+}
+function buildSections(inv){
+  const s=[{key:"main", label:"Main", sub:null, cls:"", rows:inv.std}];
+  if(inv.usaa.length) s.push({key:"usaa", label:"USAA", sub:"Very limited use \u2014 clients stay on 12 months", cls:"", rows:inv.usaa});
+  return s;
+}
+let inventory = toInventory(FALLBACK_CSV);
+let SECTIONS = buildSections(inventory);
+let FILTERS = [];
 let active = "all";
 let query = "";
-
-document.getElementById("upd").textContent =
-  "Updated " + new Date().toLocaleDateString('en-US',{month:'numeric',day:'numeric',year:'2-digit'});
-
 const chipsEl = document.getElementById("chips");
-FILTERS.forEach(f=>{
-  const b=document.createElement("button");
-  b.className="chip"+(f.id==="all"?" on":"");
-  b.textContent=f.label; b.dataset.id=f.id;
-  b.onclick=()=>{active=f.id;[...chipsEl.children].forEach(c=>c.classList.toggle("on",c.dataset.id===f.id));render();};
-  chipsEl.appendChild(b);
-});
-
+function setUpdated(){
+  document.getElementById("upd").textContent = inventory.updated ? "Updated " + inventory.updated : "";
+}
+function buildChips(){
+  FILTERS = [{id:"all", label:"All"}].concat(SECTIONS.map(s=>({id:s.key, label:s.label})));
+  if(!FILTERS.some(f=>f.id===active)) active="all";
+  chipsEl.innerHTML="";
+  FILTERS.forEach(f=>{
+    const b=document.createElement("button");
+    b.className="chip"+(f.id===active?" on":"");
+    b.textContent=f.label; b.dataset.id=f.id;
+    b.onclick=()=>{active=f.id;[...chipsEl.children].forEach(c=>c.classList.toggle("on",c.dataset.id===f.id));render();};
+    chipsEl.appendChild(b);
+  });
+}
 const searchEl=document.getElementById("search");
 searchEl.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render();});
 
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function cardHTML(r,cls){
   const [name,id,limit,age,addBefore,report,opened,note]=r;
-  return `<div class="card ${cls}">
-    <div class="ctop"><div class="name">${name}</div><div class="idbadge">${id}</div></div>
-    <div class="limit">${limit}</div>
-    <div class="meta">
-      <div class="m"><span class="k">Age (yrs)</span><span class="v">${age}</span></div>
-      <div class="m"><span class="k">Add Before</span><span class="v">${addBefore}</span></div>
-      <div class="m"><span class="k">Report</span><span class="v">${report}</span></div>
-      <div class="m"><span class="k">Opened</span><span class="v">${opened}</span></div>
-    </div>
-    ${note?`<div class="note">${note}</div>`:""}
-  </div>`;
+  return '<div class="card '+cls+'" data-id="'+esc(id)+'" data-card="'+esc(name)+'">'
+    + '<div class="ctop"><div class="name">'+esc(name)+'</div>'+(id?'<div class="idbadge">'+esc(id)+'</div>':'')+'</div>'
+    + '<div class="limit">'+esc(limit)+'</div>'
+    + '<div class="meta">'
+    + '<div class="m"><span class="k">Age (yrs)</span><span class="v">'+esc(age)+'</span></div>'
+    + '<div class="m"><span class="k">Add Before</span><span class="v">'+esc(addBefore)+'</span></div>'
+    + '<div class="m"><span class="k">Report</span><span class="v">'+esc(report)+'</span></div>'
+    + '<div class="m"><span class="k">Opened</span><span class="v">'+esc(opened)+'</span></div>'
+    + '</div>'
+    + (note?'<div class="note">'+esc(note)+'</div>':'')
+    + '</div>';
 }
 
 function render(){
@@ -244,14 +223,25 @@ function render(){
     });
     if(!rows.length) return;
     total+=rows.length;
-    html+=`<div class="sec"><h2>${sec.label==="Main"?"Available Tradelines":sec.label}</h2>${sec.sub?`<p>${sec.sub}</p>`:""}</div>`;
-    html+=`<div class="list">`+rows.map(r=>cardHTML(r,sec.cls)).join("")+`</div>`;
+    html+='<div class="sec"><h2>'+(sec.label==="Main"?"Available Tradelines":esc(sec.label))+'</h2>'+(sec.sub?'<p>'+esc(sec.sub)+'</p>':'')+'</div>';
+    html+='<div class="list">'+rows.map(r=>cardHTML(r,sec.cls)).join("")+'</div>';
   });
-  if(!total) html=`<div class="empty">No tradelines match "<b>${query}</b>".</div>`;
+  if(!total) html='<div class="empty">No tradelines match "<b>'+esc(query)+'</b>".</div>';
   app.innerHTML=html;
   document.getElementById("count").textContent=total+" tradeline"+(total===1?"":"s")+" shown";
 }
-render();
+function apply(inv){ inventory=inv; SECTIONS=buildSections(inv); setUpdated(); buildChips(); render(); }
+apply(inventory);
+(async function(){
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(), 10000);
+    const res=await fetch(FEED_URL + "&_=" + Date.now(), {cache:"no-store", signal:ctl.signal});
+    clearTimeout(t);
+    if(!res.ok) return;
+    const inv=toInventory(await res.text());
+    if(inv.std.length + inv.usaa.length > 0){ inv.source="live"; apply(inv); window.__CRK_SOURCE="live"; }
+  }catch(e){ /* keep snapshot */ }
+})();
 </script>
 </body>
 </html>
